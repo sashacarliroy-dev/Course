@@ -582,7 +582,7 @@ a.exo-mod:hover { transform: translateY(-2px); }
   <div class="sous" id="side-cours"></div>
   <a class="nav" href="#exercices" data-nav="exos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Exercices</a>
   <div class="sous" id="side-exos" hidden></div>
-  <a class="nav" href="#ia" data-nav="ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Assistant IA<span class="bientot-tag">Bientôt</span></a>
+  <a class="nav" href="#ia" data-nav="ia" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Assistant IA<span class="bientot-tag">Bientôt</span></a>
   <div class="bas" id="side-bas"></div>
   <a class="nav" href="#stats" data-nav="stats" id="nav-stats" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Stats</a>
 </nav>
@@ -1503,7 +1503,9 @@ function celebrer(gain, texte) {
    8. Prof IA
    ========================================================= */
 let sample = null, enCours = false, ctl = null, leconCourante = 0;
-const profDispo = () => !!(SB || sample);
+// Assistant IA retiré du site (décision du 24/12) : remettre !!(SB || sample) pour le réactiver
+const SANS_IA = true;
+const profDispo = () => !SANS_IA && !!(SB || sample);
 const MODES_LECON = [
   { ico: ICO.ampoule, t: "Plus simple", q: "Explique-moi la notion principale de cette leçon plus simplement, avec une image de la vie de tous les jours." },
   { ico: ICO.exemple, t: "Un exemple", q: "Donne-moi un autre exemple concret et chiffré, différent de ceux de la leçon." },
@@ -1740,7 +1742,7 @@ document.addEventListener("selectionchange", () => {
   btn.style.left = Math.max(8, Math.min(scrollX + r.left, scrollX + document.documentElement.clientWidth - btn.offsetWidth - 8)) + "px";
 });
 $("expliquer").addEventListener("mousedown", e => e.preventDefault());
-$("expliquer").addEventListener("click", () => { $("expliquer").hidden = true; ouvrirProf("Peux-tu m'expliquer ce passage de la leçon ?\n\n« " + passage + " »"); });
+$("expliquer").addEventListener("click", () => { if (SANS_IA) return; $("expliquer").hidden = true; ouvrirProf("Peux-tu m'expliquer ce passage de la leçon ?\n\n« " + passage + " »"); });
 
 /* =========================================================
    9. Réglages : thème + code de progression
@@ -2231,6 +2233,7 @@ async function route() {
   }
   pageCourante = h;
   if (h === "stats") { await pageStats(); majSide("stats"); return; }
+  if (h === "ia" && SANS_IA) { location.replace("#accueil"); return; }
   const VUES = { "": "portail", accueil: "portail", cours: "catalogue", exercices: "exos-cat", ia: "page-ia" };
   const vue = VUES[h];
   document.body.classList.toggle("sur-portail", !!vue);
