@@ -2030,7 +2030,8 @@ function majSide(vue) {
   // Les listes de cours ne s'affichent qu'une fois dans l'onglet Cours ou Exercices
   $("side-cours").hidden = !dansCours;
   document.querySelector(".side .bientot-tag").hidden = profDispo(); $("side-exos").hidden = !dansExos;
-  $("side-exos").innerHTML = mesCours().map(c => `<a href="#${c}/exos" class="${vue === "exos-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${Object.keys(scoresExos(c)).length}/${DATA[c] ? DATA[c].modules.length : 8}</small></a>`).join("");
+  const lienE = c => `<a href="#${c}/exos" class="${vue === "exos-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${Object.keys(scoresExos(c)).length}/${DATA[c] ? DATA[c].modules.length : 8}</small></a>`;
+  $("side-exos").innerHTML = mesCours().filter(c => !AVANCES.includes(c)).map(lienE).join("") + (mesCours().some(c => AVANCES.includes(c)) ? `<span class="side-niv">Avancé</span>` + mesCours().filter(c => AVANCES.includes(c)).map(lienE).join("") : "");
   const lien = c =>  `<a href="#${c}" class="${vue === "cours-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${pctCours(c)}%</small></a>`;
   const mc = mesCours(), av = mc.filter(c => AVANCES.includes(c));
   $("side-cours").innerHTML = mc.filter(c => !AVANCES.includes(c)).map(lien).join("") + (av.length ? `<span class="side-niv">Avancé</span>` + av.map(lien).join("") : "");
@@ -2087,7 +2088,7 @@ function choixCours() {
 }
 
 function catalogueExos() {
-  const cartes = mesCours().map(c => {
+  const carteE = c => {
     const d = DATA[c], sc = scoresExos(c), faits = Object.keys(sc).length;
     const ouverts = d ? d.modules.filter(m => d.lecons[derniereDuModule(m)] && (exosDe(c)[m.n] || []).length).length : 0;
     const bons = Object.values(sc).reduce((a, r) => a + r.bons, 0);
@@ -2096,11 +2097,14 @@ function catalogueExos() {
       <h2>${esc(COURS[c].nom)}</h2>
       <p>${ouverts ? `${ouverts} série${ouverts > 1 ? "s" : ""} ouverte${ouverts > 1 ? "s" : ""} · ${faits} faite${faits > 1 ? "s" : ""}` : "La première série s'ouvre à la fin du module 1."}</p>
       ${faits ? `<div class="jauge-c"><i style="width:${faits / (d ? d.modules.length : 8) * 100}%"></i></div><small>${bons} bonne${bons > 1 ? "s" : ""} réponse${bons > 1 ? "s" : ""}</small>` : ""}
-      <span class="go">${faits ? "Continuer" : "Voir les exercices"} →</span></a>`; }).join("");
+      <span class="go">${faits ? "Continuer" : "Voir les exercices"} →</span></a>`; };
+  const mcE = mesCours(), avE = mcE.filter(c => AVANCES.includes(c));
   $("exos-cat").innerHTML = `
     <section class="portail-hero"><div class="eyebrow">Exercices</div><h1>Entraîne-toi</h1>
       <p>Des exercices corrigés pour chaque module : questions à choix, vrai ou faux et petits calculs. Chaque bonne réponse rapporte 5 XP.</p></section>
-    <section class="cartes">${cartes}</section>`;
+    <h2 class="niv-titre">Niveau débutant</h2>
+    <section class="cartes">${mcE.filter(c => !AVANCES.includes(c)).map(carteE).join("")}</section>
+    ${avE.length ? `<h2 class="niv-titre niv-avance">Niveau avancé</h2><section class="cartes">${avE.map(carteE).join("")}</section>` : ""}`;
 }
 function pageIA() {
   if (!profDispo()) {
