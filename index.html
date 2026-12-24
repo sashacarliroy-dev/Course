@@ -96,6 +96,10 @@ window.CONFIG = {
 .portail-hero { text-align: center; padding: clamp(36px, 8vw, 80px) 0 28px; max-width: 46rem; margin: 0 auto; }
 .portail-hero h1 { font: 400 clamp(36px, 7vw, 64px)/1.05 var(--f-display); margin: 14px 0; text-wrap: balance; }
 .portail-hero p { color: var(--muted); font-size: 18px; line-height: 1.55; margin: 0 auto; max-width: 36rem; }
+.niv-titre { font: 400 clamp(24px, 3vw, 30px)/1.2 var(--f-display); margin: 36px 0 2px; }
+.niv-titre.niv-avance { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border, rgba(127,127,127,.25)); }
+.niv-sous { color: var(--muted, inherit); opacity: .8; margin: 0; }
+.side-niv { display: block; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; opacity: .6; padding: 14px 12px 6px; }
 .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
 .carte { --fond: #123d33; background: var(--fond); color: #f5f1e6; border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; box-shadow: var(--shadow); transition: transform .2s; }
 .carte:hover { transform: translateY(-3px); }
@@ -732,6 +736,7 @@ const COURS = {
     avert: ""
   }
 };
+const AVANCES = ["avance"]; // cours de niveau avancé, affichés à part
 const LES_COURS = Object.keys(COURS).filter(c => document.getElementById("data-" + c));
 const MAX_COURS = 2; // nombre de cours au choix sans abonnement
 const RX_COURS = LES_COURS.join("|");
@@ -2026,7 +2031,9 @@ function majSide(vue) {
   $("side-cours").hidden = !dansCours;
   document.querySelector(".side .bientot-tag").hidden = profDispo(); $("side-exos").hidden = !dansExos;
   $("side-exos").innerHTML = mesCours().map(c => `<a href="#${c}/exos" class="${vue === "exos-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${Object.keys(scoresExos(c)).length}/${DATA[c] ? DATA[c].modules.length : 8}</small></a>`).join("");
-  $("side-cours").innerHTML = mesCours().map(c => `<a href="#${c}" class="${vue === "cours-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${pctCours(c)}%</small></a>`).join("");
+  const lien = c =>  `<a href="#${c}" class="${vue === "cours-ouvert" && c === coursActif ? "actif" : ""}"><i style="background:${COULEUR_COURS[c]}"></i>${esc(COURS[c].nom)}<small>${pctCours(c)}%</small></a>`;
+  const mc = mesCours(), av = mc.filter(c => AVANCES.includes(c));
+  $("side-cours").innerHTML = mc.filter(c => !AVANCES.includes(c)).map(lien).join("") + (av.length ? `<span class="side-niv">Avancé</span>` + av.map(lien).join("") : "");
   const xp = xpTotal(), niv = niveau(xp), pc = niv.suivant ? Math.round((xp - niv.base) / (niv.suivant - niv.base) * 100) : 100;
   $("side-bas").innerHTML = `<div class="mini-niv"><small>Niveau ${niv.rang}</small><b>${esc(niv.nom)}</b><div class="mini-barre"><i style="width:${pc}%"></i></div><small>${xp} XP · 🔥 ${serie()} jour${serie() > 1 ? "s" : ""}</small></div>`;
 }
@@ -2047,7 +2054,10 @@ function catalogue() {
   $("catalogue").innerHTML = `
     <section class="portail-hero"><div class="eyebrow">Cours</div><h1>Tes cours</h1>
       <p>Une leçon de quinze minutes par jour, des exercices corrigés et un récap à la fin de chaque module.</p></section>
-    <section class="cartes">${ordre.map(c => carteCours(c)).join("")}</section>
+    <h2 class="niv-titre">Niveau débutant</h2><p class="niv-sous">Les bases, pour partir de zéro.</p>
+    <section class="cartes">${ordre.filter(c => !AVANCES.includes(c)).map(c => carteCours(c)).join("")}</section>
+    ${ordre.some(c => AVANCES.includes(c)) ? `<h2 class="niv-titre niv-avance">Niveau avancé</h2><p class="niv-sous">La suite, une fois le cours débutant terminé.</p>
+    <section class="cartes">${ordre.filter(c => AVANCES.includes(c)).map(c => carteCours(c)).join("")}</section>` : ""}
     ${autres ? `<p class="note">Les autres cours seront disponibles avec l'abonnement. Tu peux aussi <a href="#choisir">changer tes cours</a>.</p>` : ""}
     <p class="note">Des cours pour comprendre, pas des conseils en investissement.</p>`;
 }
