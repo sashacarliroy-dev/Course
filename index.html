@@ -765,7 +765,7 @@ a.exo-mod:hover { transform: translateY(-2px); }
    ========================================================= */
 const COURS = {
   finance: {
-    nom: "Finance", titre: "Cours de\nfinance", fichier: "data/finance.json",
+    nom: "Finance d'entreprise", titre: "Finance\nd'entreprise", fichier: "data/finance.json",
     accroche: "De la valeur temps de l'argent jusqu'à l'évaluation d'entreprise. Quinze minutes par jour, un exercice corrigé à chaque leçon.",
     prof: "Ton prof de finance",
     persona: "le prof particulier de finance d'entreprise du site Rosace. Niveau : école de commerce, en partant des bases",
@@ -792,7 +792,7 @@ const COURS = {
     avert: "Un cours pour comprendre, pas un conseil financier personnalisé. Les taux, plafonds et règles fiscales changent : vérifie toujours les chiffres en vigueur."
   },
   avance: {
-    nom: "Finance avancée", titre: "Finance\navancée", fichier: "data/avance.json",
+    nom: "Finance d'entreprise avancée", titre: "Finance d'entreprise\navancée", fichier: "data/avance.json",
     accroche: "La suite du cours de finance : courbe des taux, dérivés, Black-Scholes, APV, LBO chiffré, capital-risque. Le niveau master, avec des cas concrets.",
     prof: "Ton prof de finance", persona: "le prof de finance avancée du site Rosace. Niveau : master", regles: "", exemple: "", avert: ""
   },
@@ -812,7 +812,7 @@ const COURS = {
     prof: "", persona: "", regles: "", exemple: "", avert: ""
   },
   fexpert: {
-    nom: "Finance expert", titre: "Finance\\nexpert", fichier: "data/fexpert.json",
+    nom: "Finance d'entreprise expert", titre: "Finance d'entreprise\\nexpert", fichier: "data/fexpert.json",
     accroche: "Le dernier palier : calcul stochastique, produits structurés, dérivés de taux, risque de crédit et XVA, gestion quantitative, restructuring et private equity. Niveau master 2.",
     prof: "", persona: "", regles: "", exemple: "", avert: ""
   },
@@ -2034,7 +2034,7 @@ async function pageStats() {
     const jj = d => new Date(d + "T12:00:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
     const jours = s.par_jour.map((j, k) => `<i data-j="${k}" style="height:${j.actifs / max * 100}%;cursor:pointer" title="${jj(j.jour)} : ${j.actifs} actif(s), ${j.nouveaux} nouveau(x)"><b style="height:${j.actifs ? j.nouveaux / j.actifs * 100 : 0}%"></b></i>`).join("");
     const dates = s.par_jour.map((j, k) => `<span>${k % 5 === 4 || k === 29 ? jj(j.jour) : ""}</span>`).join("");
-    const NOMS_C = { finance: "Finance", trading: "Trading", perso: "Perso", excel: "Excel", avance: "Finance avancée", avtrading: "Trading avancé", avperso: "Finances perso avancées", avexcel: "Excel avancé", fexpert: "Finance expert", texpert: "Trading expert", pexpert: "Finances perso expert", xexpert: "Excel expert" }, TOT = 48;
+    const NOMS_C = { finance: "Finance d'entreprise", trading: "Trading", perso: "Perso", excel: "Excel", avance: "Finance d'entreprise avancée", avtrading: "Trading avancé", avperso: "Finances perso avancées", avexcel: "Excel avancé", fexpert: "Finance d'entreprise expert", texpert: "Trading expert", pexpert: "Finances perso expert", xexpert: "Excel expert" }, TOT = 48;
     const liste = (s.liste || []).map(e => `<tr><td>${esc(e.nom)}</td><td>${jj(String(e.derniere).slice(0, 10))}</td><td>${e.jours}</td><td>${e.xp}</td>
       <td>${LES_COURS.map(c => { const n = (e.detail || {})[c] || 0; return n ? `<span class="stats-prog" title="${n}/${TOT}"><i style="width:${Math.round(n / TOT * 100)}%;background:${COULEUR_COURS[c]}"></i></span><small>${NOMS_C[c]} ${Math.round(n / TOT * 100)}%</small>` : ""; }).join("") || `<small>${e.lues} leçon(s)</small>`}</td></tr>`).join("");
     const cours = Object.entries(s.par_cours).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<div><b>${n}</b><small>${esc(COURS[c] ? COURS[c].nom : c)}</small></div>`).join("");
