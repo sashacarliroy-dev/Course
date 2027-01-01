@@ -671,6 +671,17 @@ a.exo-mod:hover { transform: translateY(-2px); }
   @keyframes entre { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Thème émeraude (01/2027) */
+:root { --paper: #f0faf5; --surface: #ffffff; --ink: #0b2a22; --muted: #4b6b60; --line: #cfe8dc; --soft: #dff3ea; --gold: #34d399; --gold-soft: #d1fae5; }
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; } }
+:root[data-theme="dark"] { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; }
+.carte[data-c="finance"], .carte[data-c="trading"], .carte[data-c="perso"], .carte[data-c="excel"], .continuer[data-c="finance"], .continuer[data-c="trading"], .continuer[data-c="perso"], .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#059669,#047857); background: linear-gradient(135deg,#059669,#047857); }
+.carte[data-c="avance"], .carte[data-c="avtrading"], .carte[data-c="avperso"], .carte[data-c="avexcel"], .continuer[data-c="avance"], .continuer[data-c="avtrading"], .continuer[data-c="avperso"], .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#047857,#065f46); background: linear-gradient(135deg,#047857,#065f46); }
+.carte[data-c="fexpert"], .carte[data-c="texpert"], .carte[data-c="pexpert"], .carte[data-c="xexpert"], .continuer[data-c="fexpert"], .continuer[data-c="texpert"], .continuer[data-c="pexpert"], .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#065f46,#022c22); background: linear-gradient(135deg,#065f46,#022c22); }
+.carte[data-c="mna"], .carte[data-c="sales"], .carte[data-c="struct"], .carte[data-c="mtrad"], .continuer[data-c="mna"], .continuer[data-c="sales"], .continuer[data-c="struct"], .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#0d9488,#115e59); background: linear-gradient(135deg,#0d9488,#115e59); }
+.carte .go, .btn.gold { color: #04291f; }
 </style>
 </head>
 <body>
