@@ -672,16 +672,15 @@ a.exo-mod:hover { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* Thème émeraude (01/2027) */
-:root { --paper: #f0faf5; --surface: #ffffff; --ink: #0b2a22; --muted: #4b6b60; --line: #cfe8dc; --soft: #dff3ea; --gold: #34d399; --gold-soft: #d1fae5; }
-:root:not([data-theme="light"]) { }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; } }
-:root[data-theme="dark"] { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; }
-.carte[data-c="finance"], .carte[data-c="trading"], .carte[data-c="perso"], .carte[data-c="excel"], .continuer[data-c="finance"], .continuer[data-c="trading"], .continuer[data-c="perso"], .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#059669,#047857); background: linear-gradient(135deg,#059669,#047857); }
-.carte[data-c="avance"], .carte[data-c="avtrading"], .carte[data-c="avperso"], .carte[data-c="avexcel"], .continuer[data-c="avance"], .continuer[data-c="avtrading"], .continuer[data-c="avperso"], .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#047857,#065f46); background: linear-gradient(135deg,#047857,#065f46); }
-.carte[data-c="fexpert"], .carte[data-c="texpert"], .carte[data-c="pexpert"], .carte[data-c="xexpert"], .continuer[data-c="fexpert"], .continuer[data-c="texpert"], .continuer[data-c="pexpert"], .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#065f46,#022c22); background: linear-gradient(135deg,#065f46,#022c22); }
-.carte[data-c="mna"], .carte[data-c="sales"], .carte[data-c="struct"], .carte[data-c="mtrad"], .continuer[data-c="mna"], .continuer[data-c="sales"], .continuer[data-c="struct"], .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#0d9488,#115e59); background: linear-gradient(135deg,#0d9488,#115e59); }
-.carte .go, .btn.gold { color: #04291f; }
+/* Thème bleu royal et corail (01/2027) */
+:root { --paper: #f4f7fd; --surface: #ffffff; --ink: #0f1c3f; --muted: #52607e; --line: #d8e1f3; --soft: #e6edfa; --gold: #ff6b5a; --gold-soft: #ffe2de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; } }
+:root[data-theme="dark"] { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; }
+.carte[data-c="finance"], .carte[data-c="trading"], .carte[data-c="perso"], .carte[data-c="excel"], .continuer[data-c="finance"], .continuer[data-c="trading"], .continuer[data-c="perso"], .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#3b82f6,#1e40af); background: linear-gradient(135deg,#3b82f6,#1e40af); }
+.carte[data-c="avance"], .carte[data-c="avtrading"], .carte[data-c="avperso"], .carte[data-c="avexcel"], .continuer[data-c="avance"], .continuer[data-c="avtrading"], .continuer[data-c="avperso"], .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#2563eb,#1e3a8a); background: linear-gradient(135deg,#2563eb,#1e3a8a); }
+.carte[data-c="fexpert"], .carte[data-c="texpert"], .carte[data-c="pexpert"], .carte[data-c="xexpert"], .continuer[data-c="fexpert"], .continuer[data-c="texpert"], .continuer[data-c="pexpert"], .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#1e3a8a,#0b1a4a); background: linear-gradient(135deg,#1e3a8a,#0b1a4a); }
+.carte[data-c="mna"], .carte[data-c="sales"], .carte[data-c="struct"], .carte[data-c="mtrad"], .continuer[data-c="mna"], .continuer[data-c="sales"], .continuer[data-c="struct"], .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#4f46e5,#312e81); background: linear-gradient(135deg,#4f46e5,#312e81); }
+.carte .go, .btn.gold { color: #ffffff; }
 </style>
 </head>
 <body>
