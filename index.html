@@ -656,6 +656,7 @@ a.exo-mod:hover { transform: translateY(-2px); }
 .panneau label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
 .panneau input { width: 100%; font: 14px var(--f-mono); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 .panneau .ligne { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+#seg-palette { flex-wrap: wrap; border-radius: 18px; justify-content: flex-end; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .seg button { border: 0; background: none; color: var(--muted); font: 500 13px/1 var(--f-body); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -672,15 +673,34 @@ a.exo-mod:hover { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* Thème bleu royal et corail (01/2027) */
-:root { --paper: #f4f7fd; --surface: #ffffff; --ink: #0f1c3f; --muted: #52607e; --line: #d8e1f3; --soft: #e6edfa; --gold: #ff6b5a; --gold-soft: #ffe2de; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; } }
-:root[data-theme="dark"] { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; }
-.carte[data-c="finance"], .carte[data-c="trading"], .carte[data-c="perso"], .carte[data-c="excel"], .continuer[data-c="finance"], .continuer[data-c="trading"], .continuer[data-c="perso"], .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#3b82f6,#1e40af); background: linear-gradient(135deg,#3b82f6,#1e40af); }
-.carte[data-c="avance"], .carte[data-c="avtrading"], .carte[data-c="avperso"], .carte[data-c="avexcel"], .continuer[data-c="avance"], .continuer[data-c="avtrading"], .continuer[data-c="avperso"], .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#2563eb,#1e3a8a); background: linear-gradient(135deg,#2563eb,#1e3a8a); }
-.carte[data-c="fexpert"], .carte[data-c="texpert"], .carte[data-c="pexpert"], .carte[data-c="xexpert"], .continuer[data-c="fexpert"], .continuer[data-c="texpert"], .continuer[data-c="pexpert"], .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#1e3a8a,#0b1a4a); background: linear-gradient(135deg,#1e3a8a,#0b1a4a); }
-.carte[data-c="mna"], .carte[data-c="sales"], .carte[data-c="struct"], .carte[data-c="mtrad"], .continuer[data-c="mna"], .continuer[data-c="sales"], .continuer[data-c="struct"], .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#4f46e5,#312e81); background: linear-gradient(135deg,#4f46e5,#312e81); }
-.carte .go, .btn.gold { color: #ffffff; }
+/* Palettes au choix (Réglages > Couleurs) */
+/* palette bleu */
+:root[data-palette="bleu"] { --paper: #f4f7fd; --surface: #ffffff; --ink: #0f1c3f; --muted: #52607e; --line: #d8e1f3; --soft: #e6edfa; --gold: #ff6b5a; --gold-soft: #ffe2de; }
+@media (prefers-color-scheme: dark) { :root[data-palette="bleu"]:not([data-theme="light"]) { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; } }
+:root[data-palette="bleu"][data-theme="dark"] { --paper: #0a1024; --surface: #111a36; --ink: #e8eefc; --muted: #9aa9cc; --line: #23305a; --soft: #162146; --gold: #ff7a6b; --gold-soft: #3a1f2a; }
+:root[data-palette="bleu"] .carte[data-c="finance"], :root[data-palette="bleu"] .continuer[data-c="finance"], :root[data-palette="bleu"] .carte[data-c="trading"], :root[data-palette="bleu"] .continuer[data-c="trading"], :root[data-palette="bleu"] .carte[data-c="perso"], :root[data-palette="bleu"] .continuer[data-c="perso"], :root[data-palette="bleu"] .carte[data-c="excel"], :root[data-palette="bleu"] .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#3b82f6,#1e40af); background: linear-gradient(135deg,#3b82f6,#1e40af); }
+:root[data-palette="bleu"] .carte[data-c="avance"], :root[data-palette="bleu"] .continuer[data-c="avance"], :root[data-palette="bleu"] .carte[data-c="avtrading"], :root[data-palette="bleu"] .continuer[data-c="avtrading"], :root[data-palette="bleu"] .carte[data-c="avperso"], :root[data-palette="bleu"] .continuer[data-c="avperso"], :root[data-palette="bleu"] .carte[data-c="avexcel"], :root[data-palette="bleu"] .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#2563eb,#1e3a8a); background: linear-gradient(135deg,#2563eb,#1e3a8a); }
+:root[data-palette="bleu"] .carte[data-c="fexpert"], :root[data-palette="bleu"] .continuer[data-c="fexpert"], :root[data-palette="bleu"] .carte[data-c="texpert"], :root[data-palette="bleu"] .continuer[data-c="texpert"], :root[data-palette="bleu"] .carte[data-c="pexpert"], :root[data-palette="bleu"] .continuer[data-c="pexpert"], :root[data-palette="bleu"] .carte[data-c="xexpert"], :root[data-palette="bleu"] .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#1e3a8a,#0b1a4a); background: linear-gradient(135deg,#1e3a8a,#0b1a4a); }
+:root[data-palette="bleu"] .carte[data-c="mna"], :root[data-palette="bleu"] .continuer[data-c="mna"], :root[data-palette="bleu"] .carte[data-c="sales"], :root[data-palette="bleu"] .continuer[data-c="sales"], :root[data-palette="bleu"] .carte[data-c="struct"], :root[data-palette="bleu"] .continuer[data-c="struct"], :root[data-palette="bleu"] .carte[data-c="mtrad"], :root[data-palette="bleu"] .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#4f46e5,#312e81); background: linear-gradient(135deg,#4f46e5,#312e81); }
+:root[data-palette="bleu"] .carte .go, :root[data-palette="bleu"] .btn.gold { color: #ffffff; }
+/* palette emeraude */
+:root[data-palette="emeraude"] { --paper: #f0faf5; --surface: #ffffff; --ink: #0b2a22; --muted: #4b6b60; --line: #cfe8dc; --soft: #dff3ea; --gold: #34d399; --gold-soft: #d1fae5; }
+@media (prefers-color-scheme: dark) { :root[data-palette="emeraude"]:not([data-theme="light"]) { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; } }
+:root[data-palette="emeraude"][data-theme="dark"] { --paper: #07140f; --surface: #0d1f18; --ink: #e6f5ee; --muted: #8fb3a4; --line: #1d3a2f; --soft: #12291f; --gold: #34d399; --gold-soft: #10372a; }
+:root[data-palette="emeraude"] .carte[data-c="finance"], :root[data-palette="emeraude"] .continuer[data-c="finance"], :root[data-palette="emeraude"] .carte[data-c="trading"], :root[data-palette="emeraude"] .continuer[data-c="trading"], :root[data-palette="emeraude"] .carte[data-c="perso"], :root[data-palette="emeraude"] .continuer[data-c="perso"], :root[data-palette="emeraude"] .carte[data-c="excel"], :root[data-palette="emeraude"] .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#059669,#047857); background: linear-gradient(135deg,#059669,#047857); }
+:root[data-palette="emeraude"] .carte[data-c="avance"], :root[data-palette="emeraude"] .continuer[data-c="avance"], :root[data-palette="emeraude"] .carte[data-c="avtrading"], :root[data-palette="emeraude"] .continuer[data-c="avtrading"], :root[data-palette="emeraude"] .carte[data-c="avperso"], :root[data-palette="emeraude"] .continuer[data-c="avperso"], :root[data-palette="emeraude"] .carte[data-c="avexcel"], :root[data-palette="emeraude"] .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#047857,#065f46); background: linear-gradient(135deg,#047857,#065f46); }
+:root[data-palette="emeraude"] .carte[data-c="fexpert"], :root[data-palette="emeraude"] .continuer[data-c="fexpert"], :root[data-palette="emeraude"] .carte[data-c="texpert"], :root[data-palette="emeraude"] .continuer[data-c="texpert"], :root[data-palette="emeraude"] .carte[data-c="pexpert"], :root[data-palette="emeraude"] .continuer[data-c="pexpert"], :root[data-palette="emeraude"] .carte[data-c="xexpert"], :root[data-palette="emeraude"] .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#065f46,#022c22); background: linear-gradient(135deg,#065f46,#022c22); }
+:root[data-palette="emeraude"] .carte[data-c="mna"], :root[data-palette="emeraude"] .continuer[data-c="mna"], :root[data-palette="emeraude"] .carte[data-c="sales"], :root[data-palette="emeraude"] .continuer[data-c="sales"], :root[data-palette="emeraude"] .carte[data-c="struct"], :root[data-palette="emeraude"] .continuer[data-c="struct"], :root[data-palette="emeraude"] .carte[data-c="mtrad"], :root[data-palette="emeraude"] .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#0d9488,#115e59); background: linear-gradient(135deg,#0d9488,#115e59); }
+:root[data-palette="emeraude"] .carte .go, :root[data-palette="emeraude"] .btn.gold { color: #04291f; }
+/* palette or */
+:root[data-palette="or"] { --paper: #f7f5ef; --surface: #ffffff; --ink: #0b1226; --muted: #5a6275; --line: #e2dccb; --soft: #efe9da; --gold: #f5b82e; --gold-soft: #fbecc4; }
+@media (prefers-color-scheme: dark) { :root[data-palette="or"]:not([data-theme="light"]) { --paper: #070b18; --surface: #0e1428; --ink: #f1ede2; --muted: #a3a9ba; --line: #222b45; --soft: #141b33; --gold: #f5b82e; --gold-soft: #3a2f14; } }
+:root[data-palette="or"][data-theme="dark"] { --paper: #070b18; --surface: #0e1428; --ink: #f1ede2; --muted: #a3a9ba; --line: #222b45; --soft: #141b33; --gold: #f5b82e; --gold-soft: #3a2f14; }
+:root[data-palette="or"] .carte[data-c="finance"], :root[data-palette="or"] .continuer[data-c="finance"], :root[data-palette="or"] .carte[data-c="trading"], :root[data-palette="or"] .continuer[data-c="trading"], :root[data-palette="or"] .carte[data-c="perso"], :root[data-palette="or"] .continuer[data-c="perso"], :root[data-palette="or"] .carte[data-c="excel"], :root[data-palette="or"] .continuer[data-c="excel"] { --fond: linear-gradient(135deg,#1c2b5a,#0b1226); background: linear-gradient(135deg,#1c2b5a,#0b1226); }
+:root[data-palette="or"] .carte[data-c="avance"], :root[data-palette="or"] .continuer[data-c="avance"], :root[data-palette="or"] .carte[data-c="avtrading"], :root[data-palette="or"] .continuer[data-c="avtrading"], :root[data-palette="or"] .carte[data-c="avperso"], :root[data-palette="or"] .continuer[data-c="avperso"], :root[data-palette="or"] .carte[data-c="avexcel"], :root[data-palette="or"] .continuer[data-c="avexcel"] { --fond: linear-gradient(135deg,#16224a,#080e1f); background: linear-gradient(135deg,#16224a,#080e1f); }
+:root[data-palette="or"] .carte[data-c="fexpert"], :root[data-palette="or"] .continuer[data-c="fexpert"], :root[data-palette="or"] .carte[data-c="texpert"], :root[data-palette="or"] .continuer[data-c="texpert"], :root[data-palette="or"] .carte[data-c="pexpert"], :root[data-palette="or"] .continuer[data-c="pexpert"], :root[data-palette="or"] .carte[data-c="xexpert"], :root[data-palette="or"] .continuer[data-c="xexpert"] { --fond: linear-gradient(135deg,#0b1226,#04070f); background: linear-gradient(135deg,#0b1226,#04070f); }
+:root[data-palette="or"] .carte[data-c="mna"], :root[data-palette="or"] .continuer[data-c="mna"], :root[data-palette="or"] .carte[data-c="sales"], :root[data-palette="or"] .continuer[data-c="sales"], :root[data-palette="or"] .carte[data-c="struct"], :root[data-palette="or"] .continuer[data-c="struct"], :root[data-palette="or"] .carte[data-c="mtrad"], :root[data-palette="or"] .continuer[data-c="mtrad"] { --fond: linear-gradient(135deg,#2a2350,#0f0b24); background: linear-gradient(135deg,#2a2350,#0f0b24); }
+:root[data-palette="or"] .carte .go, :root[data-palette="or"] .btn.gold { color: #0b1226; }
 </style>
 </head>
 <body>
@@ -751,6 +771,7 @@ a.exo-mod:hover { transform: translateY(-2px); }
   <div class="boite" role="dialog" aria-labelledby="titre-reglages">
     <h2 id="titre-reglages">Réglages</h2>
     <section class="reg-section"><h3>Affichage</h3>
+      <div class="reg-ligne"><span>Couleurs</span><div class="seg" id="seg-palette"><button type="button" data-p="bleu">Bleu et corail</button><button type="button" data-p="emeraude">Émeraude</button><button type="button" data-p="or">Nuit et or</button><button type="button" data-p="classique">Classique</button></div></div>
       <div class="reg-ligne"><span>Thème</span><div class="seg" id="seg-theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Clair</button><button type="button" data-t="dark">Sombre</button></div></div>
       <div class="reg-ligne"><span>Taille du texte des leçons</span><div class="seg" id="seg-taille"><button type="button" data-v="normal">Normale</button><button type="button" data-v="grand">Grande</button></div></div>
       <div class="reg-ligne"><span>Confettis et animations</span><div class="seg" id="seg-anim"><button type="button" data-v="oui">Oui</button><button type="button" data-v="non">Non</button></div></div>
@@ -1951,6 +1972,13 @@ function appliquerTheme() {
   deco();
 }
 document.querySelectorAll("#seg-theme button").forEach(b => b.onclick = () => { theme = b.dataset.t; ecrire("theme", theme); appliquerTheme(); });
+let palette = lire("palette", "bleu");
+function appliquerPalette() {
+  document.documentElement.dataset.palette = palette;
+  document.querySelectorAll("#seg-palette button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === palette)));
+}
+document.querySelectorAll("#seg-palette button").forEach(b => b.onclick = () => { palette = b.dataset.p; ecrire("palette", palette); appliquerPalette(); });
+appliquerPalette();
 let taille = lire("taille", "normal"), anim = lire("anim", "oui");
 function appliquerAffichage() {
   document.documentElement.dataset.taille = taille;
